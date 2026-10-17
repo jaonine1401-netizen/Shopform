@@ -30,9 +30,8 @@
     <h2>แบบฟอร์มสั่งซื้อสินค้า</h2>
     
     <!-- ส่วนแสดงข้อมูลช่องทางการชำระเงินและรูปภาพ -->
-    <div class="payment-box">
+    <div class="payment-box" id="paymentBox">
         <h3>💳 ช่องทางการชำระเงิน</h3>
-        <!-- เปลี่ยนคำว่า qr.jpg ให้ตรงกับชื่อไฟล์รูปภาพของคุณบน GitHub -->
         <img src="QR.png" alt="QR Code สแกนจ่ายเงิน">
         
         <div class="payment-info">
@@ -142,7 +141,6 @@ function submitOrder(event) {
             slipData: base64Data || ""
         };
 
-        // ⚠️ อย่าลืมแทนที่ URL นี้ด้วย Web App URL ของ Google Sheets ฝั่งรับข้อมูลคำสั่งซื้อของคุณ
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby8phjaPjV1mb041jj7XZfeSJzBLdTUSXTKXbJOScHoLKu3AOfb6tAcJ2nHwyKk_Qvf/exec";
 
         fetch(WEB_APP_URL, {
@@ -159,8 +157,12 @@ function submitOrder(event) {
             document.getElementById('sum-address').innerText = address;
             document.getElementById('sum-note').innerText = note ? note : "-";
 
+            // ซ่อนกล่องช่องทางการชำระเงิน, ฟอร์มกรอกข้อมูล และปุ่มตรวจสอบด้านล่าง
+            document.getElementById('paymentBox').style.display = 'none';
             document.getElementById('orderForm').style.display = 'none';
             document.querySelector('.container > .tracking-btn').style.display = 'none';
+            
+            // แสดงหน้าสรุปรายการสั่งซื้อสำเร็จ
             document.getElementById('summary').style.display = 'block';
         }).catch(error => {
             alert('เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง');
